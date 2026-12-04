@@ -192,13 +192,29 @@ plaque('Портик кариатид Эрехтейона\nслепок',-12,.9
 {const m=new THREE.Mesh(new THREE.PlaneGeometry(11.2,.46),new THREE.MeshBasicMaterial({map:txt('ГОСУДАРСТВЕННЫЙ МУЗЕЙ ИЗОБРАЗИТЕЛЬНЫХ ИСКУССТВ ИМЕНИ А. С. ПУШКИНА',2048,84,{s:50,fg:'#6a5a3a',w:700}),transparent:true}));m.position.set(0,5.3,8.92);S.add(m)}
 for(const sx of[-1,1]){B(9,.06,3.4,M(0x7fae6a),sx*12.5,.04,10.4).castShadow=false;for(let i=0;i<3;i++){C(.12,.14,.7,M(0x6b4a3a),sx*(9.5+i*3),.35,10.6,8);C(0,.85,2.2,M(0x2f6a3f),sx*(9.5+i*3),1.8,10.6,10);C(0,.6,1.4,M(0x3a7a4a),sx*(9.5+i*3),2.9,10.6,10)}
  for(const z of[9.4,12.6]){C(.05,.06,2.6,M(0x2a2a2e),sx*7.4,1.3,z,8);const l=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),new THREE.MeshBasicMaterial({color:0xfff3c4}));l.position.set(sx*7.4,2.7,z);S.add(l)}}
+// парк вокруг музея: лиственные деревья, ели, кусты, газон и дорожки
+{let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const gr=[0x4f9a55,0x3f8a4a,0x62a85c,0x2f7a45,0x78b866];
+ B(60,.05,9,M(0x86b572),0,.03,-19.5).castShadow=false;B(11,.05,26,M(0x86b572),-24.5,.03,-9).castShadow=false;B(11,.05,26,M(0x86b572),24.5,.03,-9).castShadow=false;B(60,.05,8,M(0x86b572),0,.03,20).castShadow=false;
+ B(5,.06,8,M(0xd9d2c2),0,.05,20).castShadow=false;
+ const leaf=(x,z,k)=>{const h=1.1+rn()*.9*k,r=(.9+rn()*.7)*k,c=gr[Math.floor(rn()*5)];C(.13*k,.19*k,h,M(0x6b4a3a),x,h/2,z,8);
+  [[0,0,0,1],[.5,-.25,.2,.7],[-.45,-.15,-.3,.72],[.1,.55,-.1,.62]].forEach(a=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r*a[3],10,8),M(a[3]<1?gr[Math.floor(rn()*5)]:c));m.position.set(x+a[0]*r,h+r*.8+a[1]*r,z+a[2]*r);m.castShadow=true;S.add(m)})};
+ const fir=(x,z,k)=>{C(.11*k,.14*k,.7*k,M(0x6b4a3a),x,.35*k,z,8);C(0,.95*k,1.9*k,M(0x2f6a3f),x,1.6*k,z,10);C(0,.72*k,1.5*k,M(0x35743f),x,2.55*k,z,10);C(0,.45*k,1.2*k,M(0x3a7a4a),x,3.4*k,z,10)};
+ const bush=(x,z)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.45+rn()*.25,9,7),M(gr[Math.floor(rn()*5)]));m.position.set(x,.35,z);m.scale.y=.75;m.castShadow=true;S.add(m)};
+ const put=(x,z)=>{(rn()<.3?fir:leaf)(x+(rn()-.5)*1.2,z+(rn()-.5)*1.2,.85+rn()*.5)};
+ for(let x=-28;x<=28;x+=2.6){put(x,-17.2);put(x+1.3,-20.4);if(rn()<.7)put(x,-22.8)}          // за музеем, три ряда
+ for(const sx of[-1,1])for(let z=-14;z<=1.5;z+=2.5){put(sx*21,z);put(sx*24.3,z+1.2);put(sx*27.6,z)} // по бокам
+ for(let x=-28;x<=28;x+=2.7){if(Math.abs(x)<3.4)continue;put(x,18.2);put(x+1.2,21.4);if(Math.abs(x)>6)bush(x+.6,16.6)} // перед музеем, аллея ко входу
+ for(const sx of[-1,1])for(let z=17;z<=23;z+=2)fir(sx*3.3,z,.8);
+ for(const sx of[-1,1])for(let i=0;i<8;i++)bush(sx*(8.4+i*1.1),8.9);
+ for(const sx of[-1,1])for(let i=0;i<6;i++)bush(sx*18.6,-10+i*2.2)}
 // стеклянная крыша (включается кнопкой)
 const roof=new THREE.Group();S.add(roof);B(34,.08,18,M(0xbfe0f2,{transparent:true,opacity:.22}),0,6.4,-2,roof);for(let i=0;i<=8;i++)B(.1,.14,18,M(0x5a6a72),-17+i*4.25,6.45,-2,roof);for(let i=0;i<=4;i++)B(34,.14,.1,M(0x5a6a72),0,6.45,-11+i*4.5,roof);roof.visible=false;
 // касса у выхода
 B(2.4,1.3,1.2,M(0x14171d),15,.65,12);B(2.6,.1,1.4,M(0xDDF11B),15,1.35,12);
 const coins=[];for(let i=0;i<20;i++){const c=C(.22,.22,.08,M(0xf2c318),14.3+(i%5)*.35,1.45+Math.floor(i/5)*.09,12,14);c.visible=false;coins.push(c)}
 // ── онлайн-этаж ──
-const OY=7;
+const OY=7;const vrSpin=[];
 B(26,.12,10,M(0x4aa3ff,{transparent:true,opacity:.28}),0,OY,-2);
 for(const[x,z]of[[-13,-7],[13,-7],[-13,3],[13,3]])C(.08,.08,OY-.7,M(0x4aa3ff,{transparent:true,opacity:.5}),x,OY/2+.3,z,8);
 ['Виртуальный тур','Онлайн-лекции','Цифровой двойник\nвыставки','AR-экскурсия'].forEach((t,i)=>{B(3.2,1.7,.06,M(0x1b2a44),-9+i*6,OY+1.3,-6.8);const m=new THREE.Mesh(new THREE.PlaneGeometry(3,1.5),new THREE.MeshBasicMaterial({map:txt(t,512,256,{s:52,bg:['#7FA8EA','#F4802B','#DDF11B','#F0558C'][i],fg:'#1B1C1F',w:700})}));m.position.set(-9+i*6,OY+1.3,-6.76);S.add(m)});
@@ -206,6 +222,24 @@ for(const[x,z]of[[-13,-7],[13,-7],[-13,3],[13,3]])C(.08,.08,OY-.7,M(0x4aa3ff,{tr
 const ramp=(x0,x1)=>{const len=Math.hypot(x1-x0,OY);const r=B(len,.1,1.6,M(0x4aa3ff,{transparent:true,opacity:.4}),(x0+x1)/2,OY/2,6);r.rotation.z=Math.atan2(OY,x1-x0)*(x1>x0?1:1);return r};
 ramp(-24,-13.5);const r2=B(Math.hypot(10.5,OY),.1,1.6,M(0x4aa3ff,{transparent:true,opacity:.4}),18.7,OY/2,6);r2.rotation.z=-Math.atan2(OY,10.5);
 B(27,.1,1.6,M(0x4aa3ff,{transparent:true,opacity:.4}),0,OY,6);
+// детали онлайн-музея: цифровая сетка пола, стеклянные перила, витрины четырёх продуктов, VR-шлемы, серверы
+{const cy=new THREE.LineBasicMaterial({color:0x1f7ae0}),glow=c=>new THREE.MeshBasicMaterial({color:c}),wire=(geo,x,y,z,par)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo),cy);l.position.set(x,y,z);(par||S).add(l);return l};
+ const gp=[];for(let x=-13;x<=13;x+=1){gp.push(x,OY+.07,-7,x,OY+.07,3)}for(let z=-7;z<=3;z+=1){gp.push(-13,OY+.07,z,13,OY+.07,z)}
+ const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));S.add(new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x4aa3ff,transparent:true,opacity:.55})));
+ const gl=M(0x9fd4ff,{transparent:true,opacity:.25});B(26,.9,.05,gl,0,OY+.5,-7);B(.05,.9,10,gl,-13,OY+.5,-2);B(.05,.9,10,gl,13,OY+.5,-2);B(26,.05,.08,M(0x1b2a44),0,OY+.97,-7);B(.08,.05,10,M(0x1b2a44),-13,OY+.97,-2);B(.08,.05,10,M(0x1b2a44),13,OY+.97,-2);
+ const pod=(x,z,c)=>{C(.75,.85,.18,M(0x1b2a44),x,OY+.09,z,24);C(.7,.7,.04,glow(c),x,OY+.2,z,24)};
+ // виртуальный тур: панорама 360°
+ pod(-8.4,-5.4,0x7FA8EA);{const sp=new THREE.Mesh(new THREE.SphereGeometry(.62,14,10),M(0x7FA8EA,{transparent:true,opacity:.35}));sp.position.set(-8.4,OY+1,-5.4);S.add(sp);wire(new THREE.SphereGeometry(.64,8,6),-8.4,OY+1,-5.4);vrSpin.push(sp)}
+ // онлайн-лекции: экран и ряды мест
+ pod(-5,-5.4,0xF4802B);B(1.1,.7,.05,M(0x1b2a44),-5,OY+.95,-5.7);B(1,.6,.02,glow(0xF4802B),-5,OY+.95,-5.66);for(let i=0;i<3;i++)B(.2,.2,.2,M(0xffffff),-5.35+i*.35,OY+.32,-5.1);
+ // цифровой двойник: каркасная модель самого музея
+ pod(5,-5.4,0xDDF11B);{const g=new THREE.Group();g.position.set(5,OY+.24,-5.4);S.add(g);wire(new THREE.BoxGeometry(1.1,.36,.6),0,.18,0,g);wire(new THREE.BoxGeometry(.5,.3,.14),0,.15,.37,g);for(let i=0;i<4;i++)wire(new THREE.BoxGeometry(.04,.3,.04),-.2+i*.133,.15,.44,g);const t=new THREE.Shape();t.moveTo(-.27,0);t.lineTo(.27,0);t.lineTo(0,.14);t.lineTo(-.27,0);const pm=new THREE.Mesh(new THREE.ExtrudeGeometry(t,{depth:.14,bevelEnabled:false}),glow(0xDDF11B));pm.position.set(0,.3,.3);g.add(pm);B(1.1,.02,.6,M(0xDDF11B,{transparent:true,opacity:.4}),0,.37,0,g);g.scale.set(1.25,1.25,1.25);vrSpin.push(g)}
+ // AR-экскурсия: телефон и рамка картины, проявляющаяся в воздухе
+ pod(8.4,-5.4,0xF0558C);C(.03,.03,.7,M(0x1b2a44),8.1,OY+.55,-5.3,8);B(.26,.46,.03,M(0x14171d),8.1,OY+1,-5.3);B(.22,.4,.01,glow(0xF0558C),8.1,OY+1,-5.28);wire(new THREE.BoxGeometry(.7,.9,.04),8.75,OY+1,-5.6);B(.6,.8,.01,M(0xF0558C,{transparent:true,opacity:.3}),8.75,OY+1,-5.6);
+ // стойки с VR-шлемами
+ for(const x of[-6.6,-3.4,3.4,6.6]){C(.05,.07,.9,M(0x1b2a44),x,OY+.45,-3.9,8);C(.22,.22,.04,M(0x1b2a44),x,OY+.03,-3.9,14);B(.44,.22,.26,M(0x14171d),x,OY+1,-3.9);B(.36,.14,.02,glow(0x7fd0ff),x,OY+1,-3.76);const st=new THREE.Mesh(new THREE.TorusGeometry(.2,.025,6,16,Math.PI),M(0x3a3c41));st.rotation.x=-Math.PI/2;st.position.set(x,OY+1,-4.02);S.add(st)}
+ // серверная стойка: «двигатель» онлайн-музея
+ for(let i=0;i<2;i++){B(.6,1.5,.6,M(0x14171d),11.6+i*.7,OY+.75,-6.2);for(let k=0;k<5;k++)B(.4,.04,.02,glow(k%2?0x2C9F57:0x7fd0ff),11.6+i*.7,OY+.3+k*.26,-5.89)}}
 // общая дверь (до) и пять дверей (после)
 const doorFrame=(x,col)=>{const g=new THREE.Group();g.position.set(x,OY,3.2);S.add(g);B(.18,2.4,.18,M(col),-.9,1.2,0,g);B(.18,2.4,.18,M(col),.9,1.2,0,g);B(2,.22,.22,M(col),0,2.4,0,g);return g};
 const oneDoor=doorFrame(-11,0x14171d);oneDoor.scale.set(1.25,1.2,1);B(2.6,.06,4,M(0x14171d,{transparent:true,opacity:.18}),0,.1,-2.6,oneDoor);
@@ -283,7 +317,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();view.r=Math.max(8,Math.min(70
 function resize(){R.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 const v3=new THREE.Vector3();let last=0,visited=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
+function frame(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;vrSpin.forEach(o=>o.rotation.y+=dt*.6);
  for(const p of people){p.t+=p.sp*dt;if(p.t>=1){p.t-=1;visited++}
   const d=p.t*p.L;let i=1;while(i<p.len.length-1&&p.len[i]<d)i++;const a=p.route[i-1],b=p.route[i],f=(d-p.len[i-1])/Math.max(.001,p.len[i]-p.len[i-1]);
   p.g.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);p.g.rotation.y=Math.atan2(b[0]-a[0],b[2]-a[2])}
