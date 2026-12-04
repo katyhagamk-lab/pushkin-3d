@@ -35,9 +35,10 @@ h1{font-size:26px;font-weight:500;letter-spacing:-.025em;color:var(--ink);line-h
 </style></head><body>
 <div class="top"><b>Процесс планирования цифровизации Пушкинского музея</b><a href="https://katyhagamk-lab.github.io/pushkin-case/">Сайт с полным решением →</a></div>
 <div class="main">
-<div class="stage" id="stage"><canvas id="cv" aria-label="Трёхмерный макет музея с посетителями"></canvas></div>
+<div class="stage" id="stage"><canvas id="cv" aria-label="Трёхмерный макет музея с посетителями"></canvas><div id="cap" aria-live="polite" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:16px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;display:none"></div></div>
 <aside>
 <p class="note">Тяните макет мышью, чтобы повернуть; колесо приближает. Кнопки 1–8 ведут по пунктам задания, 9 — стандарт и риски. «Крыша» накрывает музей стеклянной кровлей.</p>
+<button id="playPlan" style="padding:12px 0;background:var(--ink);color:#fff;font-size:16px">▶ Показать, как внедряются инициативы</button>
 <div class="steps" id="steps" role="group" aria-label="Шаги решения"></div>
 <h1 id="ttl"></h1>
 <div id="txt"></div>
@@ -207,7 +208,7 @@ const dTags=DOORS.map((d,i)=>tag(d.n+' · '+d.pay,[d.x,OY+3.1,3.2],'g','door'+i)
 const deskTag=tag('Стойка данных: кто пришёл',[-15,OY+2.6,6],'g','desk'),boardTag=tag('Карточка продукта',[-11.5,OY+3,5],'g','board'),oneTag=tag('Одна дверь для всех',[0,OY+3.2,3.2],'k','one');
 // ── состояние ──
 function apply(){const st=STEPS[step];if(st.m>=0)month=st.m;
- chain.visible=step===4;$('baBox').style.display=step===6?'':'none';$('gantt').style.display=step===7?'':'none';drawGantt();$('ttl').textContent=st.t;$('txt').innerHTML=st.h;$('slBox').style.display=step===7?'':'none';$('month').value=month;$('mOut').textContent=month===0?'до плана':'месяц '+month;
+ chain.visible=step===4;$('baBox').style.display=step===6?'':'none';$('gantt').style.display=step===7?'':'none';drawGantt();$('ttl').textContent=st.t;$('cap').textContent=(step>=6)?WHAT[month]:'';$('cap').style.display=(step>=6)?'':'none';$('txt').innerHTML=st.h;$('slBox').style.display=step===7?'':'none';$('month').value=month;$('mOut').textContent=month===0?'до плана':'месяц '+month;
  document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
  const any=SEG.some(s=>month>=s.start);
  oneDoor.visible=true;doors.forEach((d,i)=>{d.visible=SEG.some(s=>s.door===i&&month>=s.start)});bridge.visible=doors[3].visible;
@@ -218,9 +219,14 @@ function apply(){const st=STEPS[step];if(st.m>=0)month=st.m;
  Object.assign(view,{theta:st.v[0],phi:st.v[1],r:st.v[2],target:st.v[3].slice()})}
 const view={theta:-.5,phi:.95,r:34,target:[0,3,0]};
 $('steps').innerHTML=STEPS.map((s,i)=>'<button aria-pressed="false" aria-label="'+s.t+'">'+(i+1)+'</button>').join('');
-document.querySelectorAll('#steps button').forEach((b,i)=>b.addEventListener('click',()=>{step=i;apply()}));
+document.querySelectorAll('#steps button').forEach((b,i)=>b.addEventListener('click',()=>{stopPlay();step=i;apply()}));
 $('prev').addEventListener('click',()=>{step=(step+STEPS.length-1)%STEPS.length;apply()});$('next').addEventListener('click',()=>{step=(step+1)%STEPS.length;apply()});$('roofBtn').addEventListener('click',()=>{roof.visible=!roof.visible;$('roofBtn').setAttribute('aria-pressed',String(roof.visible))});
-$('month').addEventListener('input',e=>{month=+e.target.value;apply()});
+$('month').addEventListener('input',e=>{stopPlay();month=+e.target.value;apply()});
+// автопоказ внедрения: месяцы 0→12, под макетом подпись, что запускается
+const WHAT=['До плана: одна дверь для всех, касса пуста','Месяц 1: аудит и стойка данных — музей узнаёт, кто пришёл','Месяц 2: регламент и карточка продукта','Месяц 3: открываются онлайн-экскурсии и курсы','Месяц 4: клуб друзей и мост в настоящие залы','Месяц 5: пилоты идут','Месяц 6: пилоты идут','Месяц 7: замер пилотов и решение по каждому','Месяц 8: расширение, дверь коротких видео','Месяц 9: расширение успешных продуктов','Месяц 10: расширение','Месяц 11: расширение','Месяц 12: годовой пересмотр портфеля'];
+let playT=null;
+function stopPlay(){if(playT){clearInterval(playT);playT=null;$('playPlan').textContent='▶ Показать, как внедряются инициативы'}}
+$('playPlan').addEventListener('click',()=>{if(playT){stopPlay();return}step=7;month=0;apply();$('playPlan').textContent='■ Остановить';playT=setInterval(()=>{if(month>=12){stopPlay();return}month++;apply()},2600)});
 $('bBefore').addEventListener('click',()=>{month=0;STEPS[6].m=0;apply()});$('bAfter').addEventListener('click',()=>{month=12;STEPS[6].m=12;apply()});
 const GN=[['Аудит продуктов и затрат',1,2,'#1e3a8a'],['Данные об аудитории',1,4,'#1e3a8a'],['Регламент и карточка продукта',2,3,'#1e3a8a'],['Пилоты: экскурсии, курсы, клуб, мост',3,7,'#3b6fd8'],['Замер и решение',7,7,'#1f9d63'],['Расширение, короткие видео',8,12,'#1f9d63'],['Пересмотр портфеля',12,12,'#e0702a']];
 function drawGantt(){$('gantt').innerHTML=GN.map(g=>'<div>'+g[0]+'</div>'+Array.from({length:12},(_,k)=>'<i class="'+(k+1===month?'cur':'')+'" style="background:'+(k+1>=g[1]&&k+1<=g[2]?g[3]:'#eef0f3')+'"></i>').join('')).join('')}
