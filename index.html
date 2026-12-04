@@ -277,6 +277,14 @@ const dTags=DOORS.map((d,i)=>tag(d.n+' · '+d.pay,[d.x,OY+3.1,3.2],'g','door'+i)
 const deskTag=tag('2. Стойка данных: кто пришёл',[-15,OY+2.6,6],'g','desk'),boardTag=tag('1. Карточка продукта: 5 полей',[-12.5,OY+3,-4.4],'g','board'),scoreTag=tag('3. Показатели: доход, доля платящих, переход в залы',[0,OY+3.6,-5],'g','score'),oneTag=tag('Одна дверь для всех',[-11,OY+3.4,3.2],'k','one');tag('Аудит онлайн-продуктов: затраты и кто смотрит',[0,OY+2.7,-6.8],'g','audit');tag('М7: замер → расширить / доработать / закрыть',[0,OY+4.4,-5],'k','zamer');tag('7. Белый зал онлайн: события для компаний, опыт для музеев',[0,5.6,-8],'g','org');const BEAC=STEPS.map(st=>{const g=new THREE.Group();S.add(g);(st.f||[]).forEach(q=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xDDF11B,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));c.position.set(q[0],q[1]+2.5,q[2]);g.add(c);const r=new THREE.Mesh(new THREE.RingGeometry(1.05,1.35,40),new THREE.MeshBasicMaterial({color:0xC9DA10,side:THREE.DoubleSide,transparent:true,opacity:.95}));r.rotation.x=-Math.PI/2;r.position.set(q[0],q[1]+.08,q[2]);r.userData.ring=1;g.add(r)});g.visible=false;return g});
 // ── состояние ──
 function renderStep(st){const tag2=st.now?'<span class="chip now">Внедряем сразу</span>':(st.b==='До'||st.b==='Итог'?'':'<span class="chip">Следующий шаг</span>');$('txt').innerHTML='<div class="meta"><span class="chip">'+st.mo+'</span>'+(st.who?'<span class="chip">'+st.who+'</span>':'')+tag2+'</div>'+(st.why?'<h4>Причина</h4><p>'+st.why+'</p>':'')+'<h4>'+(st.b==='До'?'Что происходит':'Что делаем')+'</h4><ul>'+st.do.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+'<h4>Что видно на макете</h4><ul class="see">'+st.see.map(x=>'<li><i style="background:'+x[0]+'"></i><span>'+x[1]+'</span></li>').join('')+'</ul>'+(st.chk?'<h4>Как проверяем</h4><p>'+st.chk+'</p>':'');$('focus').innerHTML='<div class="fh"><span class="fn">'+st.b+'</span><div><b>'+st.ft+'</b><span>'+st.mo+'</span></div></div><div class="ba"><div><small>Было</small>'+st.ba[0]+'</div><div><small>Стало</small>'+st.ba[1]+'</div></div>'}
+// посетители настоящих залов: до плана их мало, после моста (М4) и коротких видео (М8) становится больше
+const ROOMS=[[-16,-7,-10.2,-2.8],[-16,-7,-1.2,1.8],[-16,-7,3.2,6.2],[7,16,-10.2,-2.8],[7,16,-1.2,1.8],[7,16,3.2,6.2],[-5,5,-10.2,-7.2]];
+const HALLN=[6,6,6,6,16,18,20,22,32,36,40,44,48];
+const hallP=[];{let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;const cs=SEG.slice(0,6).flatMap(s=>Array(Math.max(1,Math.round(s.p/3))).fill(s.c));
+ for(let i=0;i<48;i++){const r=ROOMS[i%7],g=new THREE.Group();C(.16,.2,.75,M(cs[Math.floor(rn()*cs.length)]),0,.38,0,10,g);const h=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),M(0xf0cfae));h.position.y=.9;g.add(h);
+  const pt=()=>[r[0]+rn()*(r[1]-r[0]),r[2]+rn()*(r[3]-r[2])];const a=pt();g.position.set(a[0],.7,a[1]);g.visible=false;S.add(g);hallP.push({g,pt,to:pt(),wait:rn()*3,sp:.5+rn()*.4})}}
+const hallTag=tag('',[0,4.4,-8.6],'g','hall');
+function hallSet(){const n=HALLN[month];hallP.forEach((w,i)=>w.g.visible=i<n);hallTag.el.textContent=month>=8?'Настоящие залы: приходят и после коротких видео':'6. Из онлайна — в настоящие залы: посетителей больше';hallTag.on=month>=4}
 function apply(keep){const st=STEPS[step];if(!keep)month=st.m;
  chain.visible=false;drawGantt();$('ttl').textContent=st.t;$('cap').textContent=WHAT[month];$('cap').style.display='';renderStep(st);BEAC.forEach((g,i)=>g.visible=i===step);$('month').value=month;$('mOut').textContent=month===0?'до плана':'месяц '+month;
  document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
@@ -284,7 +292,7 @@ function apply(keep){const st=STEPS[step];if(!keep)month=st.m;
  oneDoor.visible=true;doors.forEach((d,i)=>{d.visible=SEG.some(s=>s.door===i&&month>=s.start)});bridge.visible=doors[3].visible;
  desk.visible=month>=1;board.visible=month>=2;score.visible=month>=3;
  tags.forEach(t=>{let on=false;if(t.grp&&t.grp.startsWith('door'))on=doors[+t.grp.slice(4)].visible;if(t.grp==='desk')on=desk.visible;if(t.grp==='board')on=board.visible;if(t.grp==='score')on=score.visible;if(t.grp==='audit')on=month>=1&&month<=2;if(t.grp==='zamer')on=month===7;if(t.grp==='org')on=month>=8;if(t.grp==='one'){on=true;t.el.textContent=any?'4. Бесплатный виртуальный музей — для всех (миссия)':'Одна дверь для всех'}t.on=on;t.el.classList.toggle('cur',st.tg.includes(t.grp));t.el.classList.toggle('dim',st.tg.length>0&&!st.tg.includes(t.grp))});
- reroute();
+ reroute();hallSet();
  const pay=SEG.reduce((n,s)=>n+(month>=s.start?s.p:0),0);$('kPay').textContent=Math.round(pay/97*100)+'%';coins.forEach((c,i)=>c.visible=i<Math.round(pay/97*20));
  Object.assign(view,{theta:st.v[0],phi:st.v[1],r:st.v[2],target:st.v[3].slice()})}
 const MSTEP=[0,1,2,4,5,5,5,6,7,7,7,7,8];
@@ -317,7 +325,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();view.r=Math.max(8,Math.min(70
 function resize(){R.setSize(stage.clientWidth,stage.clientHeight,false);cam.aspect=stage.clientWidth/stage.clientHeight;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 const v3=new THREE.Vector3();let last=0,visited=0;
-function frame(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;vrSpin.forEach(o=>o.rotation.y+=dt*.6);
+function frame(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;vrSpin.forEach(o=>o.rotation.y+=dt*.6);hallP.forEach(w=>{if(!w.g.visible)return;if(w.wait>0){w.wait-=dt;return}const dx=w.to[0]-w.g.position.x,dz=w.to[1]-w.g.position.z,d=Math.hypot(dx,dz);if(d<.1){w.to=w.pt();w.wait=1.5+Math.random()*4;return}w.g.position.x+=dx/d*w.sp*dt;w.g.position.z+=dz/d*w.sp*dt;w.g.rotation.y=Math.atan2(dx,dz)});
  for(const p of people){p.t+=p.sp*dt;if(p.t>=1){p.t-=1;visited++}
   const d=p.t*p.L;let i=1;while(i<p.len.length-1&&p.len[i]<d)i++;const a=p.route[i-1],b=p.route[i],f=(d-p.len[i-1])/Math.max(.001,p.len[i]-p.len[i-1]);
   p.g.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);p.g.rotation.y=Math.atan2(b[0]-a[0],b[2]-a[2])}
