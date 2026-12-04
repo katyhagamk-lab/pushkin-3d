@@ -16,7 +16,7 @@ canvas{display:block;width:100%;height:100%;cursor:grab}
 .tag{position:absolute;transform:translate(-50%,-100%);font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.92);color:var(--ink);border:1px solid var(--line);white-space:nowrap;pointer-events:none}
 .tag{border-radius:999px;padding:3px 10px;border:0;box-shadow:0 1px 4px rgba(0,0,0,.12)}.tag.r{background:var(--pink);color:#fff}.tag.g{background:var(--lime);color:var(--ink)}.tag.k{background:var(--ink);color:#fff}
 aside{background:var(--bg);padding:0 14px 14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.steps{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.steps button{font-size:13.5px;padding:9px 0}.steps button.now:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px #c9da10}.tag.cur{font-size:14px;padding:5px 12px;outline:3px solid #1B1C1F;z-index:3}.tag.dim{opacity:.4}#focus{position:absolute;z-index:5;left:16px;top:16px;width:330px;max-width:calc(100% - 32px);background:rgba(255,255,255,.96);border-radius:20px;padding:14px 16px;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:13.5px;color:var(--ink)}#focus .fh{display:flex;gap:12px;align-items:center}#focus .fn{flex:none;min-width:44px;height:44px;padding:0 8px;border-radius:999px;background:var(--lime);display:grid;place-items:center;font-weight:700;font-size:16px}#focus .fh b{display:block;font-size:16px;line-height:1.2}#focus .fh span{color:var(--mute);font-size:12.5px}#focus .ba{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}#focus .ba div{background:#F4F4F3;border-radius:12px;padding:8px 10px;line-height:1.3}#focus .ba div:last-child{background:#eef8b0}#focus small{display:block;color:var(--mute);font-size:11.5px;margin-bottom:2px}#txt h4{font-size:13px;color:var(--mute);font-weight:600;margin-top:10px}#txt h4:first-of-type{margin-top:8px}.meta{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--ink)}.chip.now{background:var(--lime)}#txt ul.see{list-style:none;padding-left:0}#txt ul.see li{display:flex;gap:8px;align-items:flex-start}#txt ul.see i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;border:1px solid rgba(0,0,0,.15)}@media (max-width:900px){#focus{width:auto;right:16px;font-size:12px;padding:10px 12px}#focus .ba{display:none}}
 button{font:inherit;font-weight:600;border:0;background:#fff;color:var(--ink);border-radius:999px;padding:9px 0;cursor:pointer}
 button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -35,11 +35,12 @@ h1{font-size:26px;font-weight:500;letter-spacing:-.025em;color:var(--ink);line-h
 </style></head><body>
 <div class="top"><b>Пушкинский музей: как внедряются мероприятия по месяцам</b><a href="https://katyhagamk-lab.github.io/pushkin-case/">Сайт с полным решением →</a></div>
 <div class="main">
-<div class="stage" id="stage"><canvas id="cv" aria-label="Трёхмерный макет музея с посетителями"></canvas><div id="cap" aria-live="polite" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:16px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;display:none"></div></div>
+<div class="stage" id="stage"><canvas id="cv" aria-label="Трёхмерный макет музея с посетителями"></canvas><div id="focus" aria-live="polite"></div><div id="cap" aria-live="polite" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font-size:16px;white-space:normal;text-align:center;width:max-content;max-width:80%;z-index:5;display:none"></div></div>
 <aside>
-<p class="note">Макет показывает внедрение по месяцам всех мероприятий графика. Кнопки 1, 2, 3, 4, 9 — то, что внедряем сразу (в графике выделено жёлтым). Мероприятия 5 и 6 появляются как дополнительные двери: клуб друзей и мост в залы; 7 есть в графике. Тяните макет мышью, чтобы повернуть; колесо приближает.</p>
-<button id="playPlan" style="padding:12px 0;background:var(--ink);color:#fff;font-size:16px">▶ Показать внедрение по месяцам</button>
+<p class="note">Каждый шаг показывает, что делаем, что появляется на макете и как проверяем результат. Тяните макет мышью, чтобы повернуть; колесо приближает.</p>
+<button id="playPlan" style="padding:12px 0;background:var(--ink);color:#fff;font-size:16px">▶ Показать внедрение по шагам</button>
 <div class="steps" id="steps" role="group" aria-label="Шаги решения"></div>
+<p class="note" style="margin-top:-6px">Шаги идут по месяцам плана. Жёлтая обводка у кнопки — внедряем сразу (мероприятия 1, 2, 3, 4, 9); 5·6 и 7 — следующий шаг.</p>
 <h1 id="ttl"></h1>
 <div id="txt"></div>
 <div class="sl" id="info" aria-live="polite"><span>Нажмите на человечка или цветную дверь: появится, какая это группа и что музей ей предлагает.</span></div>
@@ -56,13 +57,49 @@ const SEG=[{n:'Ядро',p:6,c:0xF0558C,door:2,start:4},{n:'Остальные �
 const SEGX=[["Женщины 71%, высшее 92%, старше 50 лет 40%", "«дорого» 38%, «на целый день» 17%"], ["Женщины 62%, высшее 84%, 31–50 лет 47%", "«дорого» 51%"], ["Женщины 60%, высшее 83%, 31–50 лет 51%", "«дорого» 48%"], ["Женщины 56%, высшее 83%, 31–50 лет 62%", "«дорого» 48%, «нет привычки» 33%"], ["Мужчины 54%, высшее 82%, 31–50 лет 48%", "«дорого» 35%, «тяжело» 20%"], ["Мужчины 57%, высшее 62%, 31–50 лет 48%", "«дорого» 35%, «скучно / зачем?» 33%, «нет привычки» 31%"], ["Мужчины 70%, среднее специальное 38%, до 40 лет 48%", "«дорого» 32%, «могу и без музея» 28%"]];
 const DOORS=[{n:'4. Онлайн-экскурсии с гидом',x:-8,pay:'билет'},{n:'4. Курсы и абонементы',x:-4,pay:'абонемент'},{n:'5. Клуб друзей музея',x:0,pay:'подписка, пожертвования'},{n:'6. Мост в настоящие залы',x:4,pay:'билет в музей'},{n:'9. Короткие видео → бесплатный тур → билет',x:8,pay:'сначала бесплатно'}];
 const STEPS=[
-{t:'До плана: проблема',b:'До',m:0,v:[-0.35,0.8,27,[0,5,3]],h:'<p><b>У онлайн-музея одна дверь для всех: люди заходят, смотрят и уходят мимо кассы.</b></p><p>По кейсу: более 7 млн онлайн-посетителей за четыре месяца, а дохода цифровые продукты не приносят. Причина — нет процесса планирования, который связывает продукт с группой аудитории и доходом.</p><p>Дальше — пять мероприятий, которые мы выбрали основными, в порядке внедрения.</p>'},
-{t:'Мероприятие 1. Регламент и карточка продукта',b:'1',m:2,v:[-0.75,0.95,15,[-11.5,8.2,4.5]],h:'<p><b>Месяц 2–3.</b> Отвечает на коренную причину: нет процесса планирования.</p><ul><li>На этаже появляется <b>карточка продукта</b>: для какой группы, в чём ценность, как музей зарабатывает, какой показатель, когда пересмотр.</li><li>Без заполненной карточки продукт не запускается.</li><li>Портфель продуктов разбирают раз в квартал.</li></ul><p>Ответственный: Владимир.</p>'},
-{t:'Мероприятие 2. Данные об онлайн-аудитории',b:'2',m:2,v:[-0.95,0.95,15,[-14,8,6]],h:'<p><b>Месяц 1–4.</b> Отвечает на причину: музей не знает, кто эти 7 млн.</p><ul><li>У входа ставится <b>стойка данных</b>: регистрация, сбор контактов, единая база посетителей.</li><li>На макете у каждого человечка загорается кольцо цвета его группы: музей видит не толпу, а семь групп.</li></ul><p>Ответственный: цифровой блок.</p>'},
-{t:'Мероприятие 3. Показатели цифрового блока',b:'3',m:3,v:[-0.25,0.85,17,[0,8.5,-3]],h:'<p><b>Месяц 3.</b> Отвечает на причину: успех меряют посещениями и наградами, цели руководителей разные.</p><ul><li>В глубине этажа появляется <b>табло показателей</b>: доход, доля платящих, переход из онлайн в залы.</li><li>По этим трём числам на 7-м месяце решают судьбу каждого пилота.</li></ul><p>Ответственные: директор, финансовый директор.</p>'},
-{t:'Мероприятие 4. Уровни доступа',b:'4',m:4,v:[-0.3,0.8,22,[-4,8,3]],h:'<p><b>Месяц 3–7, пилот.</b> Отвечает на причину: продукт копирует офлайн, одна цена для всех.</p><ul><li>Базовый онлайн-музей остаётся <b>бесплатным</b> — это миссия.</li><li>Открываются две платные двери: <b>онлайн-экскурсии с гидом</b> (билет) и <b>курсы и абонементы</b>.</li><li>Человечки сворачивают к двери своего цвета и выходят через кассу.</li><li>Месяц 7 — замер и решение: расширить, доработать или закрыть.</li></ul>'},
-{t:'Мероприятие 9. Короткие видео',b:'9',m:8,v:[0.3,0.8,20,[7,8,3]],h:'<p><b>Месяц 8–12.</b> Отвечает на причину: большой группе «скучно» и «нет привычки».</p><ul><li>Открывается дверь <b>коротких видео</b> в соцсетях: сначала бесплатно, затем билет.</li><li>Она приводит самую большую группу — «ходили когда-либо», 26% аудитории.</li><li>Запускается после замера пилотов, по той же карточке продукта.</li></ul>'},
-{t:'Итог: месяц 12',b:'Итог',m:12,v:[-0.5,0.95,34,[0,3,0]],h:'<p><b>Все пять мероприятий работают.</b></p><ul><li>Музей знает свои группы (2) и запускает продукты только по карточке (1).</li><li>Результат считают доходом и долей платящих (3).</li><li>Бесплатный виртуальный музей открыт для всех (4), а платные двери — экскурсии и курсы (4), клуб друзей (5), мост в залы (6), короткие видео (9) — ведут через кассу 91 человечка из 97.</li><li>Серые («никогда не ходили», 6%) идут мимо: для них в первом году предложения нет.</li><li>Месяц 12 — годовой пересмотр портфеля, цикл повторяется.</li></ul>'}];
+{b:'До',m:0,now:0,t:'До плана: одна дверь для всех',ft:'Как сейчас',mo:'до плана',who:'',
+ why:'',do:['Все онлайн-посетители заходят в одну бесплатную дверь, смотрят и уходят.','По кейсу: более 7 млн онлайн-посетителей за четыре месяца, а дохода цифровые продукты не приносят.','Коренная причина («5 почему»): нет процесса планирования, который связывает продукт с группой аудитории и доходом.'],
+ see:[['#14171d','Чёрная дверь слева на онлайн-этаже — одна для всех'],['#c9c9c9','Все 97 человечков идут одним путём, колец групп нет: музей не знает, кто они'],['#f2c318','Касса у выхода справа пустая']],
+ chk:'',ba:['7 млн посетителей, касса 0%','—'],tg:['one'],f:[[-11,7,3.2],[15,0,12]],v:[-0.35,0.8,27,[0,5,3]]},
+{b:'2',m:1,now:1,t:'Шаг 1. Аудит и данные об аудитории',ft:'Мероприятие 2 + аудит',mo:'М1–М4 (аудит М1–М2)',who:'Владимир, финансовый директор, цифровой блок',
+ why:'Музей не знает, кто эти 7 млн и сколько стоит каждый онлайн-продукт.',
+ do:['Аудит четырёх онлайн-продуктов (виртуальный тур, лекции, цифровой двойник, AR-экскурсия): затраты, охват, кто смотрит.','Регистрация на входе в онлайн-музей: e-mail, возраст, город, был ли в музее.','К М4 — единая база посетителей вместо разных сайтов.'],
+ see:[['#7fd0ff','Чёрная стойка с голубым экраном у входа на онлайн-этаж — регистрация'],['#F0558C','У каждого человечка загорается кольцо цвета его группы: вместо толпы — семь групп'],['#DDF11B','Метка аудита над четырьмя баннерами онлайн-продуктов']],
+ chk:'Доля онлайн-посетителей, о которых есть данные: сейчас 0, цель задаём после аудита.',ba:['7 млн анонимных посетителей','7 групп аудитории с долями'],tg:['desk','audit'],f:[[-15,7,6],[0,7,-6.8]],v:[-0.6,0.9,24,[-7,8,0]]},
+{b:'1',m:2,now:1,t:'Шаг 2. Регламент и карточка продукта',ft:'Мероприятие 1',mo:'М2–М3, разборы М6, М9, М12',who:'Владимир',
+ why:'Коренная причина: нет процесса планирования, продукты делают под технологию.',
+ do:['Карточка продукта из пяти полей: группа аудитории, ценность, модель дохода, показатель, срок пересмотра.','Правило: без заполненной карточки продукт не запускается.','Разбор портфеля раз в квартал (М6, М9), годовой пересмотр — М12.','Цифры для карточек берём из аудита шага 1.'],
+ see:[['#1f9d63','Белая доска с зелёными строками в левой части онлайн-этажа — пять полей карточки']],
+ chk:'Доля продуктов с заполненной карточкой — 100% к концу М3.',ba:['Продукт под технологию','Продукт под группу и доход'],tg:['board'],f:[[-12.5,7,-4.4]],v:[-0.9,0.9,15,[-12.5,8.2,-3]]},
+{b:'3',m:3,now:1,t:'Шаг 3. Показатели цифрового блока',ft:'Мероприятие 3',mo:'М3, отчёт каждый месяц с М4',who:'директор, финансовый директор, Владимир',
+ why:'Успех меряют посещениями и наградами, а у директора, финансового директора и Владимира разные цели.',
+ do:['Три общих показателя: доход цифрового блока, доля платящих, переход из онлайна в залы.','Согласуют директор, финансовый директор и Владимир в М3.','С М4 — ежемесячный отчёт по трём числам.'],
+ see:[['#14171d','Чёрное табло в глубине онлайн-этажа'],['#DDF11B','Жёлтый столбец — доход'],['#F0558C','Розовый — доля платящих'],['#7FA8EA','Голубой — переход в настоящие залы']],
+ chk:'По этим трём числам в М7 решают судьбу каждого пилота.',ba:['Просмотры и награды','Доход, доля платящих, переход в залы'],tg:['score'],f:[[0,7,-5]],v:[-0.25,0.85,17,[0,8.5,-3]]},
+{b:'4',m:3,now:1,t:'Шаг 4. Уровни доступа',ft:'Мероприятие 4',mo:'пилот М3–М6, замер М7',who:'цифровой блок, экскурсионный отдел',
+ why:'Онлайн-продукт копирует офлайн и бесплатен для всех — платить не за что.',
+ do:['Базовый виртуальный музей остаётся бесплатным — это миссия музея.','Платно — живые онлайн-экскурсии с гидом для школ и регионов (билет).','Платно — курсы и абонементы «Пушкинский.Youth».','Пилот М3–М6, в М7 — замер по табло.'],
+ see:[['#14171d','Чёрная дверь слева — «Бесплатный виртуальный музей»: сюда идут все, у кого ещё нет своей двери'],['#7FA8EA','Голубая дверь — онлайн-экскурсии: остальные вовлечённые (18%) и пассивные, кто не ходил (16%)'],['#C9DA10','Жёлто-зелёная дверь — курсы: пассивные, кто ходил за год (6%)'],['#f2c318','Кто прошёл платную дверь, выходит через кассу — монет становится больше']],
+ chk:'Доля платящих в пилоте. На макете через кассу проходит 41% человечков.',ba:['Одна бесплатная дверь, касса 0%','Бесплатный музей + 2 платные двери, касса 41%'],tg:['one','door0','door1'],f:[[-11,7,3.2],[-8,7,3.2],[-4,7,3.2]],v:[-0.35,0.85,20,[-7,8,1.5]]},
+{b:'5·6',m:4,now:0,t:'Шаг 5. Клуб друзей и мост в залы',ft:'Мероприятия 5 и 6',mo:'пилоты М4–М7 и М4–М5',who:'отдел развития, цифровой блок, касса',
+ why:'Аудитория не превращается в доход, и нет перехода из онлайна в настоящие залы.',
+ do:['5 — «Друзья музея онлайн»: подписка и небольшие пожертвования.','6 — после виртуального тура билет в залы со скидкой.','Это следующий шаг, а не «сразу»: запускаем пилотами, решение — после замера в М7.'],
+ see:[['#F0558C','Розовая дверь — клуб друзей: идёт ядро аудитории (6%)'],['#2C9F57','Зелёная дверь и зелёный мост вниз — умеренно вовлечённые (19%) спускаются с онлайн-этажа в настоящие залы']],
+ chk:'Число подписчиков и пожертвований; использованные билеты со скидкой.',ba:['Касса 41%','Касса 67%, часть людей пришла в залы'],tg:['door2','door3'],f:[[0,7,3.2],[4,7,3.2],[8.5,1,-7.5]],v:[0.15,0.85,22,[3,7,0]]},
+{b:'М7',m:7,now:0,t:'Шаг 6. Замер пилотов и решение',ft:'Замер (мероприятие 3)',mo:'М7',who:'Владимир',
+ why:'Без замера пилоты превращаются в постоянные проекты без дохода — как раньше.',
+ do:['Каждый пилот сверяют с тремя числами на табло.','Решение по каждому: расширить, доработать или закрыть.','Решение записывают в карточку продукта.'],
+ see:[['#14171d','Над табло — метка замера'],['#7FA8EA','Двери, прошедшие замер, остаются открытыми']],
+ chk:'Решение принято по каждому пилоту к концу М7.',ba:['Идут пилоты','Решение по каждому пилоту'],tg:['score','zamer'],f:[[0,7,-5]],v:[-0.1,0.9,28,[0,8,-1]]},
+{b:'9·7',m:8,now:1,t:'Шаг 7. Короткие видео и услуги для организаций',ft:'Мероприятия 9 и 7',mo:'М8–М12',who:'SMM, цифровой блок, отдел развития',
+ why:'Самой большой группе («ходили когда-либо», 26%) «скучно» и «нет привычки»; опыт команды не продаётся.',
+ do:['9 — короткие ролики в соцсетях со ссылкой на бесплатный виртуальный музей, оттуда — в платные продукты.','7 — Белый зал онлайн для корпоративных событий и продажа опыта цифровых двойников другим музеям.','Расширяем пилоты, прошедшие замер.'],
+ see:[['#B23FA3','Фиолетовая дверь справа — короткие видео: в неё идёт самая большая группа (26%)'],['#DDF11B','Метка над Белым залом — услуги для организаций']],
+ chk:'Переходы из роликов и регистрации — по данным из шага 1.',ba:['Касса 67%','Касса 94%'],tg:['door4','org'],f:[[8,7,3.2],[0,3.3,-7]],v:[0.35,0.85,24,[5,6.5,-1]]},
+{b:'Итог',m:12,now:0,t:'Итог: месяц 12',ft:'Все мероприятия работают',mo:'М12, годовой пересмотр',who:'дирекция',
+ why:'',do:['Музей знает свои группы (2) и запускает продукты только по карточке (1).','Результат считают доходом и долей платящих (3).','Бесплатный виртуальный музей открыт для всех (4); платные двери — экскурсии и курсы (4), клуб (5), мост в залы (6), короткие видео (9).','Серые человечки («никогда не ходили», 6%) идут мимо: для них в первом году предложения нет.','М12 — годовой пересмотр портфеля, цикл повторяется.'],
+ see:[['#f2c318','Касса справа: через неё проходят 91 человечек из 97'],['#94979C','Серые идут через бесплатную дверь и мимо кассы']],
+ chk:'',ba:['Касса 0%','Касса 94%'],tg:[],f:[[15,0,12]],v:[-0.5,0.95,34,[0,3,0]]}];
 const $=id=>document.getElementById(id);
 let step=0,month=0;
 const stage=$('stage'),cv=$('cv');
@@ -171,14 +208,14 @@ ramp(-24,-13.5);const r2=B(Math.hypot(10.5,OY),.1,1.6,M(0x4aa3ff,{transparent:tr
 B(27,.1,1.6,M(0x4aa3ff,{transparent:true,opacity:.4}),0,OY,6);
 // общая дверь (до) и пять дверей (после)
 const doorFrame=(x,col)=>{const g=new THREE.Group();g.position.set(x,OY,3.2);S.add(g);B(.18,2.4,.18,M(col),-.9,1.2,0,g);B(.18,2.4,.18,M(col),.9,1.2,0,g);B(2,.22,.22,M(col),0,2.4,0,g);return g};
-const oneDoor=doorFrame(0,0x14171d);oneDoor.scale.set(1.6,1.2,1);
+const oneDoor=doorFrame(-11,0x14171d);oneDoor.scale.set(1.25,1.2,1);B(2.6,.06,4,M(0x14171d,{transparent:true,opacity:.18}),0,.1,-2.6,oneDoor);
 const doorCols=[0x7FA8EA,0xC9DA10,0xF0558C,0x2C9F57,0xB23FA3];
 const doors=DOORS.map((d,i)=>{const g=doorFrame(d.x,doorCols[i]);B(3.4,.06,4,M(doorCols[i],{transparent:true,opacity:.35}),0,.1,-2.6,g);g.userData.di=i;g.visible=false;return g});
 // мост вниз в настоящие залы
 const bridge=B(.9,.1,Math.hypot(OY-1,6.5),M(0x2C9F57,{transparent:true,opacity:.6}),8.5,OY/2+.5,-4.25);bridge.rotation.x=-Math.atan2(OY-1,6)+Math.PI/2*0;bridge.rotation.x=Math.atan2(OY-1,6);bridge.visible=false;
 // стойка данных и доска карточки продукта (основа плана)
 const desk=new THREE.Group();desk.position.set(-15,OY,6);S.add(desk);B(1.8,1,.8,M(0x14171d),0,.5,0,desk);B(1.2,.8,.06,new THREE.MeshBasicMaterial({color:0x7fd0ff}),0,1.5,0,desk);desk.visible=false;
-const board=new THREE.Group();board.position.set(-11.5,OY,5);S.add(board);B(2,1.4,.08,M(0xffffff),0,1.5,0,board);for(let i=0;i<4;i++)B(1.6,.12,.09,M(0x1f9d63),0,2-i*.3,0,board);B(.1,1,.1,M(0x14171d),0,.5,0,board);board.visible=false;
+const board=new THREE.Group();board.position.set(-12.5,OY,-4.4);S.add(board);B(2,1.4,.08,M(0xffffff),0,1.5,0,board);for(let i=0;i<4;i++)B(1.6,.12,.09,M(0x1f9d63),0,2-i*.3,0,board);B(.1,1,.1,M(0x14171d),0,.5,0,board);board.visible=false;
 const score=new THREE.Group();score.position.set(0,OY,-5);S.add(score);B(4.4,2.2,.1,M(0x14171d),0,2,0,score);[[0xDDF11B,1.5],[0xF0558C,1],[0x7FA8EA,.6]].forEach((a,i)=>{B(.8,a[1],.12,new THREE.MeshBasicMaterial({color:a[0]}),-1.3+i*1.3,1.15+a[1]/2,.06,score)});B(.12,1,.12,M(0x14171d),-1.6,.5,0,score);B(.12,1,.12,M(0x14171d),1.6,.5,0,score);score.visible=false;
 // ── люди ──
 const people=[];
@@ -187,7 +224,7 @@ SEG.forEach((s,si)=>{for(let k=0;k<s.p;k++){const g=new THREE.Group();C(.16,.2,.
  g.userData.si=si;S.add(g);people.push({g,si,ring,t:Math.random(),sp:.045+Math.random()*.02,off:(Math.random()-.5)*1.1,route:[],paid:false})}});
 function routeFor(p){const s=SEG[p.si],o=p.off,act=month>=s.start;
  const base=[[-28,0,6+o],[-24,0,6+o],[-13.5,OY,6+o*.5]];
- if(!act)return{pts:base.concat([[0+o,OY,6],[0+o,OY,3.2],[o*3,OY,-2+o],[2+o,OY,3.2],[8,OY,6],[13.5,OY,6+o*.5],[24,0,6+o],[28,0,3+o]]),pay:false};
+ if(!act)return{pts:base.concat([[-11+o*.5,OY,6],[-11+o*.5,OY,3.2],[-11+o*2,OY,-2+o],[-10.5+o*.5,OY,3.2],[-9,OY,6],[8,OY,6],[13.5,OY,6+o*.5],[24,0,6+o],[28,0,3+o]]),pay:false};
  const d=DOORS[s.door],x=d.x;
  if(s.door===3)return{pts:base.concat([[x+o*.4,OY,6],[x+o*.4,OY,3.2],[8.5,OY,-1],[8.5,1,-7.5],[10+o,1,-4],[9+o,1,3],[12,0,9],[15,0,10.6],[20,0,11],[28,0,9+o]]),pay:true};
  return{pts:base.concat([[x+o*.4,OY,6],[x+o*.4,OY,3.2],[x+o,OY,-2.5],[x+o*.4,OY,3.2],[x+1,OY,6],[13.5,OY,6+o*.5],[20,2.2,7+o*.5],[15.2,0,10.6],[20,0,11],[28,0,9+o]]),pay:true}}
@@ -203,29 +240,30 @@ const T={proc:[['Экспозиция: Египетский зал',[-12,4,.6]],
 for(const k of Object.keys(T))T[k].forEach(a=>tag(a[0],a[1],a[2],k));
 const chain=new THREE.Line(new THREE.BufferGeometry().setFromPoints(T.why.slice().reverse().map(a=>new THREE.Vector3(a[1][0],a[1][1]-.6,a[1][2]))),new THREE.LineBasicMaterial({color:0xF0558C}));S.add(chain);chain.visible=false;
 const dTags=DOORS.map((d,i)=>tag(d.n+' · '+d.pay,[d.x,OY+3.1,3.2],'g','door'+i));
-const deskTag=tag('2. Стойка данных: кто пришёл',[-15,OY+2.6,6],'g','desk'),boardTag=tag('1. Карточка продукта',[-11.5,OY+3,5],'g','board'),scoreTag=tag('3. Показатели: доход, доля платящих, переход в залы',[0,OY+3.6,-5],'g','score'),oneTag=tag('Одна дверь для всех',[0,OY+3.2,3.2],'k','one');
+const deskTag=tag('2. Стойка данных: кто пришёл',[-15,OY+2.6,6],'g','desk'),boardTag=tag('1. Карточка продукта: 5 полей',[-12.5,OY+3,-4.4],'g','board'),scoreTag=tag('3. Показатели: доход, доля платящих, переход в залы',[0,OY+3.6,-5],'g','score'),oneTag=tag('Одна дверь для всех',[-11,OY+3.4,3.2],'k','one');tag('Аудит онлайн-продуктов: затраты и кто смотрит',[0,OY+2.7,-6.8],'g','audit');tag('М7: замер → расширить / доработать / закрыть',[0,OY+4.4,-5],'k','zamer');tag('7. Белый зал онлайн: события для компаний, опыт для музеев',[0,5.6,-8],'g','org');const BEAC=STEPS.map(st=>{const g=new THREE.Group();S.add(g);(st.f||[]).forEach(q=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(1,1,5,24,1,true),new THREE.MeshBasicMaterial({color:0xDDF11B,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));c.position.set(q[0],q[1]+2.5,q[2]);g.add(c);const r=new THREE.Mesh(new THREE.RingGeometry(1.05,1.35,40),new THREE.MeshBasicMaterial({color:0xC9DA10,side:THREE.DoubleSide,transparent:true,opacity:.95}));r.rotation.x=-Math.PI/2;r.position.set(q[0],q[1]+.08,q[2]);r.userData.ring=1;g.add(r)});g.visible=false;return g});
 // ── состояние ──
+function renderStep(st){const tag2=st.now?'<span class="chip now">Внедряем сразу</span>':(st.b==='До'||st.b==='Итог'?'':'<span class="chip">Следующий шаг</span>');$('txt').innerHTML='<div class="meta"><span class="chip">'+st.mo+'</span>'+(st.who?'<span class="chip">'+st.who+'</span>':'')+tag2+'</div>'+(st.why?'<h4>Причина</h4><p>'+st.why+'</p>':'')+'<h4>'+(st.b==='До'?'Что происходит':'Что делаем')+'</h4><ul>'+st.do.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+'<h4>Что видно на макете</h4><ul class="see">'+st.see.map(x=>'<li><i style="background:'+x[0]+'"></i><span>'+x[1]+'</span></li>').join('')+'</ul>'+(st.chk?'<h4>Как проверяем</h4><p>'+st.chk+'</p>':'');$('focus').innerHTML='<div class="fh"><span class="fn">'+st.b+'</span><div><b>'+st.ft+'</b><span>'+st.mo+'</span></div></div><div class="ba"><div><small>Было</small>'+st.ba[0]+'</div><div><small>Стало</small>'+st.ba[1]+'</div></div>'}
 function apply(keep){const st=STEPS[step];if(!keep)month=st.m;
- chain.visible=false;drawGantt();$('ttl').textContent=st.t;$('cap').textContent=WHAT[month];$('cap').style.display='';$('txt').innerHTML=st.h;$('month').value=month;$('mOut').textContent=month===0?'до плана':'месяц '+month;
+ chain.visible=false;drawGantt();$('ttl').textContent=st.t;$('cap').textContent=WHAT[month];$('cap').style.display='';renderStep(st);BEAC.forEach((g,i)=>g.visible=i===step);$('month').value=month;$('mOut').textContent=month===0?'до плана':'месяц '+month;
  document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));
  const any=SEG.some(s=>month>=s.start);
  oneDoor.visible=true;doors.forEach((d,i)=>{d.visible=SEG.some(s=>s.door===i&&month>=s.start)});bridge.visible=doors[3].visible;
  desk.visible=month>=1;board.visible=month>=2;score.visible=month>=3;
- tags.forEach(t=>{let on=false;if(t.grp&&t.grp.startsWith('door'))on=doors[+t.grp.slice(4)].visible;if(t.grp==='desk')on=desk.visible;if(t.grp==='board')on=board.visible;if(t.grp==='score')on=score.visible;if(t.grp==='one'){on=true;t.el.textContent=any?'4. Бесплатный виртуальный музей — для всех (миссия)':'Одна дверь для всех'}t.on=on});
+ tags.forEach(t=>{let on=false;if(t.grp&&t.grp.startsWith('door'))on=doors[+t.grp.slice(4)].visible;if(t.grp==='desk')on=desk.visible;if(t.grp==='board')on=board.visible;if(t.grp==='score')on=score.visible;if(t.grp==='audit')on=month>=1&&month<=2;if(t.grp==='zamer')on=month===7;if(t.grp==='org')on=month>=8;if(t.grp==='one'){on=true;t.el.textContent=any?'4. Бесплатный виртуальный музей — для всех (миссия)':'Одна дверь для всех'}t.on=on;t.el.classList.toggle('cur',st.tg.includes(t.grp));t.el.classList.toggle('dim',st.tg.length>0&&!st.tg.includes(t.grp))});
  reroute();
  const pay=SEG.reduce((n,s)=>n+(month>=s.start?s.p:0),0);$('kPay').textContent=Math.round(pay/97*100)+'%';coins.forEach((c,i)=>c.visible=i<Math.round(pay/97*20));
  Object.assign(view,{theta:st.v[0],phi:st.v[1],r:st.v[2],target:st.v[3].slice()})}
-const MSTEP=[0,2,1,3,4,4,4,4,5,5,5,5,6];
+const MSTEP=[0,1,2,4,5,5,5,6,7,7,7,7,8];
 const view={theta:-.5,phi:.95,r:34,target:[0,3,0]};
-$('steps').innerHTML=STEPS.map((s,i)=>'<button aria-pressed="false" aria-label="'+s.t+'">'+s.b+'</button>').join('');
+$('steps').innerHTML=STEPS.map((s,i)=>'<button class="'+(s.now?'now':'')+'" aria-pressed="false" aria-label="'+s.t+'">'+s.b+'</button>').join('');
 document.querySelectorAll('#steps button').forEach((b,i)=>b.addEventListener('click',()=>{stopPlay();step=i;apply()}));
 $('prev').addEventListener('click',()=>{stopPlay();step=(step+STEPS.length-1)%STEPS.length;apply()});$('next').addEventListener('click',()=>{stopPlay();step=(step+1)%STEPS.length;apply()});
 $('month').addEventListener('input',e=>{stopPlay();month=+e.target.value;step=MSTEP[month];apply(true)});
 // автопоказ внедрения: месяцы 0→12, под макетом подпись, что запускается
 const WHAT=['До плана: одна дверь для всех, касса пуста', 'Месяц 1: аудит продуктов; мероприятие 2 — стойка данных, музей узнаёт, кто пришёл', 'Месяц 2: мероприятие 1 — карточка продукта; данные об аудитории собираются', 'Месяц 3: мероприятие 3 — табло показателей; мероприятие 4 — платные экскурсии и курсы, базовый виртуальный музей бесплатно', 'Месяц 4: единая база готова; пилоты 5 и 6 — клуб друзей музея и мост в настоящие залы', 'Месяц 5: пилоты идут', 'Месяц 6: пилоты идут; квартальный разбор портфеля', 'Месяц 7: замер пилотов по показателям и решение', 'Месяц 8: мероприятие 9 — короткие видео ведут в бесплатный тур; расширение пилотов; мероприятие 7 — предложения для организаций', 'Месяц 9: короткие видео приводят новую группу', 'Месяц 10: расширение успешных продуктов', 'Месяц 11: расширение успешных продуктов', 'Месяц 12: годовой пересмотр портфеля'];
 let playT=null;
-function stopPlay(){if(playT){clearInterval(playT);playT=null;$('playPlan').textContent='▶ Показать внедрение по месяцам'}}
-$('playPlan').addEventListener('click',()=>{if(playT){stopPlay();return}step=0;month=0;apply(true);$('playPlan').textContent='■ Остановить';playT=setInterval(()=>{if(month>=12){stopPlay();return}month++;step=MSTEP[month];apply(true)},2600)});
+function stopPlay(){if(playT){clearInterval(playT);playT=null;$('playPlan').textContent='▶ Показать внедрение по шагам'}}
+$('playPlan').addEventListener('click',()=>{if(playT){stopPlay();return}step=0;apply();$('playPlan').textContent='■ Остановить';playT=setInterval(()=>{if(step>=STEPS.length-1){stopPlay();return}step++;apply()},5000)});
 
 const GN=[['Аудит продуктов и затрат',1,2,'#1e3a8a',1],['2. Данные об аудитории',1,4,'#1e3a8a',1],['1. Регламент и карточка',2,3,'#1e3a8a',1],['3. Показатели',3,3,'#1e3a8a',1],['4. Пилот: онлайн-экскурсии',3,6,'#3b6fd8',1],['6. Пилот: онлайн → музей',4,5,'#3b6fd8',0],['5. Пилот: друзья музея',4,7,'#3b6fd8',0],['Замер и решение',7,7,'#1f9d63',1],['Расширение пилотов',8,12,'#1f9d63',1],['9. Короткие видео',8,12,'#1f9d63',1],['7. Для организаций',8,12,'#e0702a',0],['Пересмотр портфеля (1)',12,12,'#e0702a',1]];
 function drawGantt(){$('gantt').innerHTML=GN.map(g=>'<div'+(g[4]?' style="font-weight:700;box-shadow:inset 3px 0 0 #c9da10;padding-left:5px"':'')+'>'+g[0]+'</div>'+Array.from({length:12},(_,k)=>'<i class="'+(k+1===month?'cur':'')+'" style="background:'+(k+1>=g[1]&&k+1<=g[2]?g[3]:'#eef0f3')+'"></i>').join('')).join('')}
@@ -251,6 +289,7 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000||0);last=now;
   p.g.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f);p.g.rotation.y=Math.atan2(b[0]-a[0],b[2]-a[2])}
  $('kOn').textContent=visited;
  const{theta,phi,r,target}=view;cam.position.set(target[0]+r*Math.sin(phi)*Math.sin(theta),target[1]+r*Math.cos(phi),target[2]+r*Math.sin(phi)*Math.cos(theta));cam.lookAt(target[0],target[1],target[2]);
+ {const k=1+.18*Math.sin(now/260);BEAC[step]&&BEAC[step].children.forEach(o=>{if(o.userData.ring)o.scale.set(k,k,1)})}
  R.render(S,cam);const w=stage.clientWidth,h=stage.clientHeight;
  for(const t of tags){v3.set(t.pos[0],t.pos[1],t.pos[2]).project(cam);const on=t.on&&v3.z<1&&Math.abs(v3.x)<1&&Math.abs(v3.y)<1;t.el.style.display=on?'':'none';if(on){t.el.style.left=((v3.x*.5+.5)*w)+'px';t.el.style.top=((-v3.y*.5+.5)*h)+'px'}}
  requestAnimationFrame(frame)}
